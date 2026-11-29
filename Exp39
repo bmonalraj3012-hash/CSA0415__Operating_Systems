@@ -1,0 +1,59 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int a[20], n, head, size;
+    int i, j, total = 0, temp;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    printf("Enter request sequence:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter initial head position: ");
+    scanf("%d", &head);
+
+    printf("Enter disk size: ");
+    scanf("%d", &size);
+
+    for(i = 0; i < n; i++)
+        for(j = i+1; j < n; j++)
+            if(a[i] > a[j]) {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+
+    printf("\nSeek Sequence:\n");
+
+    for(i = 0; i < n; i++) {
+        if(a[i] >= head) break;
+    }
+
+    for(j = i; j < n; j++) {
+        printf("%d -> ", head);
+        total += abs(a[j]-head);
+        head = a[j];
+    }
+
+    if(i > 0) {
+        total += (size-1-head);
+        head = size-1;
+
+        total += size-1;
+        head = 0;
+
+        for(j = 0; j < i; j++) {
+            total += abs(a[j]-head);
+            head = a[j];
+        }
+    }
+
+    printf("%d\n", head);
+    printf("Total Head Movement = %d\n", total);
+
+    return 0;
+}
