@@ -1,0 +1,30 @@
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char text[100];
+
+    fp = fopen("data.txt", "w");
+    if(fp == NULL) {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("Enter text: ");
+    fgets(text, sizeof(text), stdin);
+    fputs(text, fp);
+    fclose(fp);
+
+    fp = fopen("data.txt", "r");
+
+    printf("\nFile content:\n");
+    while(fgets(text, sizeof(text), fp))
+        printf("%s", text);
+
+    fclose(fp);
+
+    printf("\nFile operations completed.");
+
+    return 0;
+}
