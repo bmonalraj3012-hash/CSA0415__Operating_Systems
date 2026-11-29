@@ -1,0 +1,26 @@
+
+#include <stdio.h>
+
+int main() {
+    int index[20], n, i, start;
+
+    printf("Enter index block: ");
+    scanf("%d", &start);
+
+    printf("Enter number of file blocks: ");
+    scanf("%d", &n);
+
+    printf("Enter allocated block numbers:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &index[i]);
+
+    printf("\nIndex Block: %d\n", start);
+    printf("File Block\tIndex Entry\n");
+
+    for(i = 0; i < n; i++)
+        printf("%d\t\t%d\n", i+1, index[i]);
+
+    printf("File allocated successfully.");
+
+    return 0;
+}
